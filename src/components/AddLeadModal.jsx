@@ -36,6 +36,7 @@ export default function AddLeadModal({
 
       contractType: "any",
 
+      instagram: "", facebook: "", tiktok: "", whatsapp: "", outreachSource: "Instagram",
       notes: ""
 
     });
@@ -152,7 +153,6 @@ export default function AddLeadModal({
             placeholder="Country"
             value={form.country}
             onChange={handleChange}
-            required
           />
 
           <input
@@ -160,7 +160,6 @@ export default function AddLeadModal({
             placeholder="City"
             value={form.city}
             onChange={handleChange}
-            required
           />
 
           <input
@@ -176,7 +175,6 @@ export default function AddLeadModal({
             placeholder="Email"
             value={form.email}
             onChange={handleChange}
-            required
           />
 
           <input
@@ -185,6 +183,12 @@ export default function AddLeadModal({
             value={form.phone}
             onChange={handleChange}
           />
+
+          <input name="instagram" placeholder="Instagram URL" value={form.instagram} onChange={handleChange} />
+          <input name="facebook" placeholder="Facebook URL" value={form.facebook} onChange={handleChange} />
+          <input name="tiktok" placeholder="TikTok URL" value={form.tiktok} onChange={handleChange} />
+          <input name="whatsapp" placeholder="WhatsApp number or link" value={form.whatsapp} onChange={handleChange} />
+          <input name="outreachSource" placeholder="Lead source (e.g. Instagram)" value={form.outreachSource} onChange={handleChange} />
 
           <input
             name="contactPerson"

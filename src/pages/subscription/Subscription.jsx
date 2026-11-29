@@ -887,6 +887,45 @@ export default function Subscription() {
    * FEATURES
    * ---------------------------------------------------------
    */
+
+  
+const FEATURE_LABELS = {
+  basic_analytics: "Basic analytics",
+  advanced_analytics: "Advanced analytics",
+  custom_theme: "Custom themes",
+  marketplace: "Marketplace access"
+};
+
+function humanizeFeatureKey(key = "") {
+  return key
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .replace(/[_-]+/g, " ")
+    .trim()
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+}
+
+function renderFeature(feature, index) {
+  const enabled = feature?.enabled !== false;
+
+  const label =
+    feature?.label ||
+    FEATURE_LABELS[feature?.key] ||
+    humanizeFeatureKey(feature?.key) ||
+    "Feature";
+
+  return (
+    <li
+      key={feature?.key || `feature-${index}`}
+      className={
+        enabled ? "feature-enabled" : "feature-disabled"
+      }
+    >
+      {enabled ? <FiCheck /> : <FiX />}
+      <span>{label}</span>
+    </li>
+  );
+}
+/*
   function renderFeature(feature, index) {
     const enabled =
       feature?.enabled !== false;
@@ -916,6 +955,7 @@ export default function Subscription() {
       </li>
     );
   }
+    */
 
   /*
    * ---------------------------------------------------------

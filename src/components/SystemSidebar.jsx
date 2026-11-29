@@ -7,7 +7,8 @@ import {
     FiSettings,
     FiFileText,
     FiLogOut,
-    FiChevronRight
+    FiChevronRight,
+    FiMessageSquare
 } from "react-icons/fi";
 
 import { useAuth } from "../context/AuthContext";
@@ -36,6 +37,7 @@ export default function SystemSidebar() {
             label: "New Email",
             icon: FiMail
         },
+        { path: "/outreach", label: "Outreach Messages", icon: FiMessageSquare },
         {
             path: "/EmailTemplates",
             label: "Email Templates",

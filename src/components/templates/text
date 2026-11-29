@@ -1,0 +1,81 @@
+
+/**
+ * قوالب الـ header + (main | sidebar) المتطابقة البنية.
+ * prefix: بادئة الـ classes في القالب (مثل "execv")
+ */
+const makeSidebarProfile = (name, prefix) => ({
+  name,
+  root: `.${prefix}-paper`,
+  flows: [{ selector: `.${prefix}-main`, hideWhenEmpty: false }],
+  sections: `.${prefix}-section`,
+  entries: `.${prefix}-timeline-entry, .${prefix}-simple-entry`,
+  title: `.${prefix}-section-title`,
+  firstPageOnly: [`.${prefix}-header`, `.${prefix}-sidebar > *:not(.${prefix}-sidebar-accent)`],
+  css: (page) =>
+    `.pg-sheet .${prefix}-paper{min-height:${page.height}px !important;display:flex !important;flex-direction:column !important;}
+     .pg-sheet .${prefix}-body{flex:1 1 auto !important;}`,
+});
+
+
+/**
+ * وصف بنية كل قالب لمحرك التقسيم.
+ *  root            : محدد الجذر
+ *  flows           : الحاويات التي يتدفق فيها المحتوى بالترتيب
+ *  sections        : محدد الأقسام داخل الحاويات
+ *  entries         : محدد العناصر القابلة للفصل داخل القسم (قسم بعنصر واحد أو بلا عناصر يبقى كتلة واحدة)
+ *  title           : عنوان القسم (يُحذف عند استكمال القسم في صفحة تالية)
+ *  firstPageOnly   : عناصر تظهر في الصفحة الأولى فقط
+ *  css(page)       : تعطيل القيم الثابتة (مثل min-height:1123px) ليعمل Letter
+ */
+export const PAGINATION_PROFILES = [
+  {
+  name: "pro",
+  root: ".eu2-paper",
+  flows: [
+    { selector: ".eu2-main", hideWhenEmpty: false },
+  ],
+  sections: ".eu2-section, .eu2-side-section",
+  entries: ".eu2-entry, .eu2-simple-entry, .eu2-reference",
+  title: ".eu2-section-title",
+  firstPageOnly: [".eu2-header", ".eu2-photo-wrap", ".eu2-sidebar-body"],
+  css: (page) =>
+    `.pg-sheet .eu2-sidebar{min-height:${page.height}px !important;}
+     .pg-sheet .eu2-paper{min-height:0 !important;}`,
+},
+  
+  {
+    name: "minimal",
+    root: ".mincv-paper",
+    flows: [
+      { selector: ".mincv-main", hideWhenEmpty: true },
+      { selector: ".mincv-sidebar", hideWhenEmpty: true },
+    ],
+    sections: ".mincv-section, .mincv-side-section",
+    entries: ".mincv-timeline-entry, .mincv-simple-entry",
+    title: ".mincv-section-title",
+    firstPageOnly: [".mincv-header"],
+    css: () => "",
+  },
+  {
+    name: "modern",
+    root: ".qvmt-paper",
+    flows: [{ selector: ".qvmt-main", hideWhenEmpty: false }],
+    sections: ".qvmt-section",
+    entries: ".qvmt-entry, .qvmt-simple-entry",
+    title: ".qvmt-section-title",
+    firstPageOnly: [".qvmt-header", ".qvmt-photo-wrap", ".qvmt-sidebar-body"],
+    css: (page) =>
+      `.pg-sheet .qvmt-sidebar{min-height:${page.height}px !important;}`,
+  },
+  // ProTemplate: أضف وصفه هنا بنفس الشكل (root / flows / sections / entries / title / firstPageOnly)
+  makeSidebarProfile("nordic",    "nordcv"),
+  makeSidebarProfile("prestige",  "prstg"),
+  makeSidebarProfile("tech",      "techcv"),
+  makeSidebarProfile("corporate", "corp"),
+  makeSidebarProfile("creative",  "crtv"),
+  makeSidebarProfile("elegant",   "elgcv"),
+  makeSidebarProfile("executive", "execv"),
+];
+
+export const findProfile = (rootEl) =>
+  PAGINATION_PROFILES.find((p) => rootEl.matches(p.root)) || null;

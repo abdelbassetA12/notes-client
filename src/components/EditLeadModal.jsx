@@ -39,6 +39,7 @@ export default function EditLeadModal({
 
       status: "not_contacted",
 
+      instagram: "", facebook: "", tiktok: "", whatsapp: "", outreachSource: "",
       notes: "",
 
       nextFollowUp: "",
@@ -90,6 +91,11 @@ export default function EditLeadModal({
         lead.status ||
         "not_contacted",
 
+      instagram: lead.instagram || "",
+      facebook: lead.facebook || "",
+      tiktok: lead.tiktok || "",
+      whatsapp: lead.whatsapp || "",
+      outreachSource: lead.outreachSource || "",
       notes:
         lead.notes || "",
 
@@ -254,6 +260,12 @@ export default function EditLeadModal({
             value={form.phone}
             onChange={handleChange}
           />
+
+          <input name="instagram" placeholder="Instagram URL" value={form.instagram} onChange={handleChange} />
+          <input name="facebook" placeholder="Facebook URL" value={form.facebook} onChange={handleChange} />
+          <input name="tiktok" placeholder="TikTok URL" value={form.tiktok} onChange={handleChange} />
+          <input name="whatsapp" placeholder="WhatsApp number or link" value={form.whatsapp} onChange={handleChange} />
+          <input name="outreachSource" placeholder="Lead source" value={form.outreachSource} onChange={handleChange} />
 
           <input
             name="contactPerson"

@@ -1,8 +1,88 @@
-import { useResume } from "../context/ResumeContext";
+
+
+import { useEffect } from "react";
+import { useResume, useTemplateDesign } from "../context/ResumeContext";
+
+const TEMPLATE_DEFAULT_DESIGN = {
+    sidebarBackground: '#1f2937',
+    mainBackground: '#ffffff',
+    headerBackground: '#ffffff',
+    primaryColor: '#2563eb',
+    nameColor: '#111827',
+    headingColor: '#111827',
+    subheadingColor: '#374151',
+    textColor: '#4b5563',
+    linkColor: '#2563eb',
+    dividerColor: '#d1d5db',
+    sidebarTextColor: '#ffffff',
+    fontFamily: 'Arial',
+    baseFontSize: 10,
+    nameFontSize: 32,
+    jobTitleFontSize: 10,
+    sectionTitleFontSize: 12,
+    headingFontSize: 11.5,
+    subheadingFontSize: 9.5,
+    textFontSize: 9.3,
+    dateFontSize: 8.5,
+    locationFontSize: 8.5,
+    linkFontSize: 8.5,
+    sidebarTextFontSize: 10.5,
+    profileFontSize: 10.5,
+    contactFontSize: 10,
+    languageFontSize: 10.5,
+    interestFontSize: 10.5,
+    skillFontSize: 9.5,
+    skillPercentageFontSize: 8,
+    pageSize: 'A4',
+    layout: 'single',
+    showDividers: true,
+    uppercaseTitles: true,
+    sectionTitleAlign: 'left',
+    sectionTitleStyle: 'accent',
+    sectionTitleWeight: 700,
+    sectionTitleLetterSpacing: 1.8,
+    sectionDividerWidth: 40,
+    sectionDividerThickness: 2,
+    sectionSpacing: 29,
+    sectionTitleSpacing: 19,
+    entrySpacing: 20,
+    showTimeline: true,
+    showTimelineDots: true,
+    showItemDividers: true,
+    headerAlign: 'left',
+    skillStyle: 'bars',
+    showPhoto: true,
+    photoStyle: 'circle',
+    photoSize: 145,
+    photoBorderWidth: 3,
+    photoBorderStyle: 'solid',
+    photoBorderColor: '#ffffff',
+    photoObjectFit: 'cover',
+    photoScale: 100,
+    photoRotation: 0,
+    photoOpacity: 100,
+    photoShadow: 'none',
+    photoMargin: 25,
+    showIcons: true,
+    photoPositionX: 0,
+    photoPositionY: 0,
+};
 
 export default function ProTemplate({ resume }) {
+     const design = useTemplateDesign(
+          "pro",
+          TEMPLATE_DEFAULT_DESIGN
+        );
+    /*
+    const { design: savedDesign, registerTemplateDefaults } = useResume();
 
-    const { design } = useResume();
+    // Register this template's own defaults so shared controls can read them automatically.
+    useEffect(() => {
+        registerTemplateDefaults("pro", TEMPLATE_DEFAULT_DESIGN);
+    }, [registerTemplateDefaults]);
+
+    const design = { ...TEMPLATE_DEFAULT_DESIGN, ...(savedDesign || {}) };
+    */
 
     /* =========================================================
        SAFE HELPERS
@@ -3302,6 +3382,3 @@ data-show-item-dividers={
     );
 }
  
-
-
-

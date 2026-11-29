@@ -32,6 +32,7 @@ import SubscriptionSuccess from "./pages/subscription/SubscriptionSuccess";
 
 
 import JobLeads from "./pages/JobLeads";
+import Outreach from "./pages/Outreach";
 
 
  
@@ -90,7 +91,8 @@ export default function App() {
 <Route path="/email-template/:id" element={user ? (<EmailTemplate />) : (
               <Auth /> // أو Login
             )}/>
-          <Route path="/EmailTemplates" element={user ? (<SystemLayout> <EmailTemplates/></SystemLayout>) : (
+          <Route path="/outreach" element={user ? (<SystemLayout><Outreach /></SystemLayout>) : (<Auth />)} />
+             <Route path="/EmailTemplates" element={user ? (<SystemLayout> <EmailTemplates/></SystemLayout>) : (
               <Auth /> // أو Login
             )} />
              <Route path="/verify" element={<Verified/>}/>

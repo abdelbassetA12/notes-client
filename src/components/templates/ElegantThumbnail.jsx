@@ -1,7 +1,7 @@
   
- import ModernTemplate from "./ModernTemplate";
+ import ElegantTemplate from "./ElegantTemplate";
  
- export default function ModernThumbnail({ resume }) {
+ export default function ElegantThumbnail({ resume }) {
  
    
  return (
@@ -28,14 +28,14 @@
                  width: "794px",
                  minHeight: "1123px",
  
-                 transform: "scale(0.277)",
+                 transform: "scale(0.20)",
                  transformOrigin: "top left",
  
                  pointerEvents: "none",
              }}
          >
  
-             <ModernTemplate resume={resume} />
+             <ElegantTemplate resume={resume} />
  
          </div>
  

@@ -1,7 +1,7 @@
   
- import ModernGreenTemplate from "./ModernGreenTemplate";
+ import ModernSharedTemplate from "./ModernSharedTemplate";
  
- export default function ModernGreenThumbnail({ resume }) {
+ export default function ModernSharedThumbnail({ resume }) {
  
    
  return (
@@ -28,14 +28,14 @@
                  width: "794px",
                  minHeight: "1123px",
  
-                 transform: "scale(0.277)",
+                 transform: "scale(0.20)",
                  transformOrigin: "top left",
  
                  pointerEvents: "none",
              }}
          >
  
-             <ModernGreenTemplate resume={resume} />
+             <ModernSharedTemplate resume={resume} />
  
          </div>
  
