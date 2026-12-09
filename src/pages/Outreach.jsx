@@ -2,6 +2,19 @@
 import { useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import toast from "react-hot-toast";
+import {
+  FaInstagram,
+  FaWhatsapp,
+  FaFacebook,
+  FaTiktok,
+  FaEnvelope,
+  FaGlobe,
+  FaPlus,
+  FaPenToSquare,
+  FaCopy,
+  FaTrash,
+  FaArrowUpRightFromSquare,
+} from "react-icons/fa6";
 import API_BASE from "../config/api";
 
 const empty = {
@@ -9,6 +22,7 @@ const empty = {
   channel: "instagram",
   subject: "",
   body: "",
+  language: "en",
 };
 
 const channels = [
@@ -19,6 +33,71 @@ const channels = [
   { value: "tiktok", label: "TikTok" },
   { value: "other", label: "Other" },
 ];
+
+const languages = [
+  { value: "ar", label: "العربية", dir: "rtl" },
+  { value: "en", label: "English", dir: "ltr" },
+  { value: "fr", label: "Français", dir: "ltr" },
+  { value: "es", label: "Español", dir: "ltr" },
+  { value: "de", label: "Deutsch", dir: "ltr" },
+  { value: "pt", label: "Português", dir: "ltr" },
+  { value: "it", label: "Italiano", dir: "ltr" },
+  { value: "tr", label: "Türkçe", dir: "ltr" },
+];
+
+const channelMeta = {
+  instagram: { Icon: FaInstagram, className: "instagram" },
+  whatsapp: { Icon: FaWhatsapp, className: "whatsapp" },
+  facebook: { Icon: FaFacebook, className: "facebook" },
+  tiktok: { Icon: FaTiktok, className: "tiktok" },
+  email: { Icon: FaEnvelope, className: "email" },
+  other: { Icon: FaGlobe, className: "other" },
+};
+
+function normalizeWhatsAppNumber(value, country = "") {
+  if (!value) return "";
+  let raw = String(value).trim();
+
+  // Accept a number or a WhatsApp URL containing ?phone=...
+  try {
+    if (/^https?:\/\//i.test(raw)) {
+      const parsed = new URL(raw);
+      raw = parsed.searchParams.get("phone") || parsed.pathname.split("/").filter(Boolean).pop() || "";
+    }
+  } catch {
+    // Fall back to extracting digits from the supplied value.
+  }
+
+  let digits = raw.replace(/\D/g, "");
+  if (digits.startsWith("00")) digits = digits.slice(2);
+
+  // Convert common national-format numbers when the lead's country is known.
+  const countryKey = String(country).trim().toLowerCase();
+  const dialCodes = {
+    morocco: "212", maroc: "212", ma: "212",
+    spain: "34", espana: "34", españa: "34", es: "34",
+    france: "33", fr: "33",
+    germany: "49", de: "49",
+    "united kingdom": "44", uk: "44", gb: "44",
+    ireland: "353", ie: "353",
+    poland: "48", pl: "48",
+    "czech republic": "420", czechia: "420", cz: "420",
+    "united states": "1", usa: "1", us: "1",
+    canada: "1", ca: "1",
+    portugal: "351", pt: "351",
+    italy: "39", it: "39",
+    turkey: "90", tr: "90",
+  };
+  const dialCode = dialCodes[countryKey];
+  if (dialCode && digits.startsWith("0")) digits = dialCode + digits.slice(1);
+  else if (!dialCode && digits.startsWith("0")) return "";
+  // wa.me requires the international country code and no leading "+" or "00".
+  return digits;
+}
+
+function getMessageDirection(language) {
+  return languages.find((item) => item.value === language)?.dir || "ltr";
+}
 
 const vars = [
   "name",
@@ -100,6 +179,8 @@ export default function Outreach() {
         : personalize(form.body, lead || {}),
     [lead, template, form.body]
   );
+  const previewLanguage = template?.language || form.language || "en";
+  const previewDir = getMessageDirection(previewLanguage);
 
   const filtered = templates.filter(
     (t) =>
@@ -119,6 +200,7 @@ export default function Outreach() {
       channel: t.channel,
       subject: t.subject || "",
       body: t.body,
+      language: t.language || "en",
     });
 
     setSelectedTemplate(t._id);
@@ -237,13 +319,15 @@ export default function Outreach() {
     } else if (target === "tiktok") {
       url = lead.tiktok || "https://www.tiktok.com/";
     } else if (target === "whatsapp") {
-      const n = (lead.whatsapp || lead.phone || "").replace(/\D/g, "");
-      url = n ? `https://wa.me/${n}` : "https://web.whatsapp.com/";
+      const n = normalizeWhatsAppNumber(lead.whatsapp || lead.phone, lead.country);
+      if (!n) {
+        toast.error("Add a WhatsApp number with its international country code (for example, +212...).");
+        return;
+      }
+      url = `https://wa.me/${n}`;
     } else if (target === "email") {
       url = lead.email
-        ? `mailto:${lead.email}?subject=${encodeURIComponent(
-            template.subject || ""
-          )}`
+        ? `mailto:${lead.email}?subject=${encodeURIComponent(template.subject || "")}`
         : "mailto:";
     } else {
       url = lead.website || "";
@@ -322,12 +406,80 @@ export default function Outreach() {
 
         .outreach-btn {
           border: 0;
-          border-radius: 10px;
-          background: #4f46e5;
+          border-radius: 11px;
+          background: linear-gradient(135deg, #6258e8, #4f46e5);
           color: white;
           padding: 11px 15px;
           font-weight: 650;
           cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 9px;
+          min-height: 42px;
+          box-shadow: 0 5px 12px #4f46e526;
+          transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+        }
+
+        .outreach-btn:hover:not(:disabled) {
+          transform: translateY(-1px);
+          box-shadow: 0 8px 18px #4f46e533;
+        }
+
+        .outreach-btn:disabled {
+          opacity: .48;
+          cursor: not-allowed;
+          box-shadow: none;
+        }
+
+        .outreach-btn svg, .outreach-channel-link svg { flex: 0 0 auto; }
+
+        .outreach-btn.secondary {
+          background: #f8fafc;
+          color: #334155;
+          border: 1px solid #e2e8f0;
+          box-shadow: none;
+        }
+
+        .outreach-btn.danger {
+          background: #fff1f2;
+          color: #be123c;
+          border: 1px solid #ffe4e6;
+          box-shadow: none;
+        }
+
+        .outreach-channel-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 9px 12px;
+          border: 1px solid #e2e8f0;
+          border-radius: 10px;
+          color: #475569;
+          background: #fff;
+          text-decoration: none;
+          font-size: 13px;
+          font-weight: 650;
+          transition: .18s ease;
+        }
+        .outreach-channel-link:hover { transform: translateY(-1px); border-color: #c7d2fe; background: #f8faff; }
+        .outreach-channel-link.whatsapp { color: #15803d; background: #f0fdf4; border-color: #dcfce7; }
+        .outreach-channel-link.instagram { color: #c026d3; }
+        .outreach-channel-link.facebook { color: #2563eb; }
+        .outreach-channel-link.tiktok { color: #111827; }
+        .outreach-channel-link.email { color: #475569; }
+        .outreach-channel-link.other { color: #4f46e5; }
+
+        .outreach-preview[dir="rtl"] {
+          text-align: right;
+          direction: rtl;
+          unicode-bidi: plaintext;
+          font-family: inherit;
+        }
+        .outreach-preview[dir="ltr"] {
+          text-align: left;
+          direction: ltr;
+          unicode-bidi: plaintext;
         }
 
         .outreach-btn.secondary {
@@ -403,7 +555,7 @@ export default function Outreach() {
         </div>
 
         <button className="outreach-btn" onClick={openNew}>
-          ＋ New template
+          <FaPlus /> New template
         </button>
       </div>
 
@@ -445,8 +597,11 @@ export default function Outreach() {
               >
                 <strong>{t.name}</strong>
 
-                <div style={{ color: "#64748b", fontSize: 13 }}>
-                  {channels.find((c) => c.value === t.channel)?.label}
+                <div style={{ color: "#64748b", fontSize: 13, display: "flex", alignItems: "center", gap: 7, marginTop: 5 }}>
+                  {(() => {
+                    const meta = channelMeta[t.channel] || channelMeta.other;
+                    return <><meta.Icon size={14} /><span>{channels.find((c) => c.value === t.channel)?.label}</span><span>·</span><span>{languages.find((l) => l.value === (t.language || "en"))?.label || "English"}</span></>;
+                  })()}
                 </div>
               </div>
 
@@ -455,21 +610,21 @@ export default function Outreach() {
                   className="outreach-btn secondary"
                   onClick={() => openEdit(t)}
                 >
-                  Edit
+                  <FaPenToSquare /> Edit
                 </button>
 
                 <button
                   className="outreach-btn secondary"
                   onClick={() => duplicate(t)}
                 >
-                  Copy
+                  <FaCopy /> Copy
                 </button>
 
                 <button
                   className="outreach-btn danger"
                   onClick={() => remove(t)}
                 >
-                  Delete
+                  <FaTrash /> Delete
                 </button>
               </div>
             </div>
@@ -525,7 +680,7 @@ export default function Outreach() {
 
           <label>Personalized preview</label>
 
-          <div className="outreach-preview">
+          <div className="outreach-preview" dir={previewDir} lang={previewLanguage}>
             {preview || "Select a lead and a template to preview."}
           </div>
 
@@ -535,7 +690,7 @@ export default function Outreach() {
               onClick={copyMessage}
               disabled={!lead || !template}
             >
-              Copy personalized message
+              <FaCopy /> Copy personalized message
             </button>
 
             <button
@@ -543,44 +698,40 @@ export default function Outreach() {
               onClick={openChannel}
               disabled={!lead || !template}
             >
-              Open contact channel
+              <FaArrowUpRightFromSquare /> Open contact channel
             </button>
           </div>
 
           {lead && (
             <div className="outreach-actions" style={{ marginTop: 10 }}>
               {lead.instagram && (
-                <a href={lead.instagram} target="_blank" rel="noreferrer">
-                  Instagram
+                <a className="outreach-channel-link instagram" href={lead.instagram} target="_blank" rel="noreferrer">
+                  <FaInstagram /> Instagram
                 </a>
               )}
 
               {lead.facebook && (
-                <a href={lead.facebook} target="_blank" rel="noreferrer">
-                  Facebook
+                <a className="outreach-channel-link facebook" href={lead.facebook} target="_blank" rel="noreferrer">
+                  <FaFacebook /> Facebook
                 </a>
               )}
 
               {lead.tiktok && (
-                <a href={lead.tiktok} target="_blank" rel="noreferrer">
-                  TikTok
+                <a className="outreach-channel-link tiktok" href={lead.tiktok} target="_blank" rel="noreferrer">
+                  <FaTiktok /> TikTok
                 </a>
               )}
 
-              {(lead.whatsapp || lead.phone) && (
-                <a
-                  href={`https://wa.me/${(lead.whatsapp || lead.phone).replace(
-                    /\D/g,
-                    ""
-                  )}`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  WhatsApp
-                </a>
-              )}
+              {(lead.whatsapp || lead.phone) && (() => {
+                const number = normalizeWhatsAppNumber(lead.whatsapp || lead.phone, lead.country);
+                return number ? (
+                  <a className="outreach-channel-link whatsapp" href={`https://wa.me/${number}`} target="_blank" rel="noreferrer">
+                    <FaWhatsapp /> WhatsApp
+                  </a>
+                ) : null;
+              })()}
 
-              {lead.email && <a href={`mailto:${lead.email}`}>Email</a>}
+              {lead.email && <a className="outreach-channel-link email" href={`mailto:${lead.email}`}><FaEnvelope /> Email</a>}
             </div>
           )}
         </section>
@@ -650,6 +801,16 @@ export default function Outreach() {
               ))}
             </select>
 
+            <label>Message language</label>
+            <select
+              value={form.language || "en"}
+              onChange={(e) => setForm({ ...form, language: e.target.value })}
+            >
+              {languages.map((language) => (
+                <option key={language.value} value={language.value}>{language.label}</option>
+              ))}
+            </select>
+
             {form.channel === "email" && (
               <>
                 <label>Email subject</label>
@@ -692,7 +853,12 @@ export default function Outreach() {
               ))}
             </div>
 
-            <div className="outreach-preview" style={{ marginTop: 14 }}>
+            <div
+              className="outreach-preview"
+              style={{ marginTop: 14 }}
+              dir={getMessageDirection(form.language)}
+              lang={form.language || "en"}
+            >
               {lead
                 ? personalize(form.body, lead)
                 : "Select a lead on the right to preview variables."}
