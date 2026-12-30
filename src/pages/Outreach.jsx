@@ -16,6 +16,11 @@ import {
   FaArrowUpRightFromSquare,
 } from "react-icons/fa6";
 import API_BASE from "../config/api";
+<<<<<<< HEAD
+=======
+import { generateOutreachMessage } from "../services/geminiAI";
+import { FiZap } from "react-icons/fi";
+>>>>>>> bec021a (gool)
 
 const empty = {
   name: "",
@@ -146,6 +151,14 @@ export default function Outreach() {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
   const [busy, setBusy] = useState(false);
+<<<<<<< HEAD
+=======
+  const [aiBusy, setAiBusy] = useState(false);
+  const [aiGoal, setAiGoal] = useState("Introduce my business and start a professional conversation");
+  const [aiAudience, setAiAudience] = useState("");
+  const [aiTone, setAiTone] = useState("Professional and friendly");
+  const [aiDetails, setAiDetails] = useState("");
+>>>>>>> bec021a (gool)
 
   const headers = { withCredentials: true };
 
@@ -207,6 +220,46 @@ export default function Outreach() {
     setEditing(true);
   };
 
+<<<<<<< HEAD
+=======
+  const createWithAI = async () => {
+    setAiBusy(true);
+    try {
+      const generated = await generateOutreachMessage({
+        channel: form.channel,
+        language: form.language || "en",
+        goal: aiGoal,
+        audience: aiAudience,
+        tone: aiTone,
+        details: aiDetails,
+        lead: lead || null,
+      });
+
+      let body = generated.trim();
+      let subject = form.subject || "";
+      if (form.channel === "email") {
+        const match = body.match(/^Subject:\s*(.+)\r?\n/i);
+        if (match) {
+          subject = match[1].trim();
+          body = body.slice(match[0].length).trim();
+        }
+      }
+
+      setForm((prev) => ({
+        ...prev,
+        name: prev.name.trim() || `AI ${channels.find((c) => c.value === prev.channel)?.label || "Outreach"} template`,
+        subject,
+        body,
+      }));
+      toast.success("Message generated. Review and edit it before saving.");
+    } catch (e) {
+      toast.error(e.message || "Could not generate message");
+    } finally {
+      setAiBusy(false);
+    }
+  };
+
+>>>>>>> bec021a (gool)
   const save = async (e) => {
     e.preventDefault();
     setBusy(true);
@@ -776,6 +829,35 @@ export default function Outreach() {
               </button>
             </div>
 
+<<<<<<< HEAD
+=======
+            <section style={{background:"linear-gradient(120deg,#f3f2ff,#f0f9ff)",border:"1px solid #e0e7ff",borderRadius:14,padding:15,margin:"12px 0 18px"}}>
+              <div style={{display:"flex",alignItems:"center",gap:8,color:"#3730a3",fontWeight:800}}>
+                <FiZap /> Generate with Gemini AI
+              </div>
+              <p style={{fontSize:12,color:"#64748b",lineHeight:1.6,margin:"6px 0 10px"}}>
+                Describe the purpose and audience. Gemini writes a channel-appropriate message in your selected language. The selected lead is used as context when available.
+              </p>
+              <label>What do you want to achieve?</label>
+              <input value={aiGoal} onChange={(e)=>setAiGoal(e.target.value)} placeholder="e.g. Offer our services, apply for a job, request a meeting..." />
+              <label>Target person / audience (optional)</label>
+              <input value={aiAudience} onChange={(e)=>setAiAudience(e.target.value)} placeholder="e.g. Hotel manager, restaurant owner, recruiter..." />
+              <label>Writing tone</label>
+              <select value={aiTone} onChange={(e)=>setAiTone(e.target.value)}>
+                <option>Professional and friendly</option>
+                <option>Formal and respectful</option>
+                <option>Confident and persuasive</option>
+                <option>Warm and conversational</option>
+                <option>Short and direct</option>
+              </select>
+              <label>Extra instructions (optional)</label>
+              <textarea rows={2} style={{minHeight:70}} value={aiDetails} onChange={(e)=>setAiDetails(e.target.value)} placeholder="Mention an offer, experience, service, call to action, or anything to include..." />
+              <button type="button" className="outreach-btn" style={{marginTop:10}} onClick={createWithAI} disabled={aiBusy}>
+                <FiZap /> {aiBusy ? "Generating..." : "Generate message"}
+              </button>
+            </section>
+
+>>>>>>> bec021a (gool)
             <label>Template name</label>
 
             <input
