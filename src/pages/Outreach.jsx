@@ -16,11 +16,8 @@ import {
   FaArrowUpRightFromSquare,
 } from "react-icons/fa6";
 import API_BASE from "../config/api";
-<<<<<<< HEAD
-=======
 import { generateOutreachMessage } from "../services/geminiAI";
 import { FiZap } from "react-icons/fi";
->>>>>>> bec021a (gool)
 
 const empty = {
   name: "",
@@ -151,14 +148,11 @@ export default function Outreach() {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
   const [busy, setBusy] = useState(false);
-<<<<<<< HEAD
-=======
   const [aiBusy, setAiBusy] = useState(false);
   const [aiGoal, setAiGoal] = useState("Introduce my business and start a professional conversation");
   const [aiAudience, setAiAudience] = useState("");
   const [aiTone, setAiTone] = useState("Professional and friendly");
   const [aiDetails, setAiDetails] = useState("");
->>>>>>> bec021a (gool)
 
   const headers = { withCredentials: true };
 
@@ -220,8 +214,6 @@ export default function Outreach() {
     setEditing(true);
   };
 
-<<<<<<< HEAD
-=======
   const createWithAI = async () => {
     setAiBusy(true);
     try {
@@ -259,7 +251,6 @@ export default function Outreach() {
     }
   };
 
->>>>>>> bec021a (gool)
   const save = async (e) => {
     e.preventDefault();
     setBusy(true);
@@ -829,8 +820,6 @@ export default function Outreach() {
               </button>
             </div>
 
-<<<<<<< HEAD
-=======
             <section style={{background:"linear-gradient(120deg,#f3f2ff,#f0f9ff)",border:"1px solid #e0e7ff",borderRadius:14,padding:15,margin:"12px 0 18px"}}>
               <div style={{display:"flex",alignItems:"center",gap:8,color:"#3730a3",fontWeight:800}}>
                 <FiZap /> Generate with Gemini AI
@@ -857,7 +846,6 @@ export default function Outreach() {
               </button>
             </section>
 
->>>>>>> bec021a (gool)
             <label>Template name</label>
 
             <input
